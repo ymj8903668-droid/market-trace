@@ -3,10 +3,10 @@
     "schema": "market-trace-v2",
     "timezone": "Asia/Shanghai",
     "dataStart": "2026-01-01",
-    "triggerEnd": "2026-11-26",
-    "updatedAt": "2026-11-27",
-    "recordCount": 270,
-    "tradeDayCount": 108,
+    "triggerEnd": "2026-12-01",
+    "updatedAt": "2026-12-02",
+    "recordCount": 275,
+    "tradeDayCount": 111,
     "thresholdYuan": 10000000000,
     "premiumDefinition": "次日开盘价 / 次日前收盘价 - 1",
     "rankDefinition": "同日合格样本按首次触板时间升序做密集排名，同秒并列",
@@ -13787,6 +13787,261 @@
       "index_hs300_pct_chg": 0.0013969999999999998,
       "index_sse_pct_chg": 0.002662,
       "index_csi1000_pct_chg": -0.002289
+    },
+    {
+      "trigger_date": "2026-11-27",
+      "ts_code": "002384.SZ",
+      "name": "东山精密",
+      "industry": "元件",
+      "limit_status": "涨停收盘",
+      "first_touch_time": "13:02:27",
+      "first_touch_seconds": 46947,
+      "touch_rank": 1,
+      "touch_rank_label": "第1个",
+      "daily_candidate_count": 2,
+      "turnover_yuan": 12178013696,
+      "turnover_yi": 121.78013696,
+      "daily_turnover_yuan": 12178013651.25,
+      "turnover_source_delta_yuan": 44.75,
+      "turnover_check_pass": true,
+      "trigger_close": 79.77,
+      "trigger_pct_chg": 10,
+      "turnover_ratio": 11.53,
+      "last_touch_time": "13:20:57",
+      "open_times": 1,
+      "up_stat": "1/1",
+      "limit_times": 1,
+      "next_trade_date": "2026-11-30",
+      "next_open": 83.61,
+      "next_pre_close": 79.77,
+      "next_open_premium": 0.04813839789394514,
+      "source_limit_ref": "tushare:limit_list_d#002384.SZ/20261127",
+      "source_trigger_daily_ref": "tushare:daily#002384.SZ/20261127",
+      "source_next_daily_ref": "tushare:daily#002384.SZ/20261130",
+      "market_indices": {
+        "000300.SH": {
+          "name": "沪深300",
+          "close": 4063.064,
+          "pct_chg": 0.041665
+        },
+        "000001.SH": {
+          "name": "上证指数",
+          "close": 3606.4868,
+          "pct_chg": 0.037276
+        },
+        "000852.SH": {
+          "name": "中证1000",
+          "close": 5982.906,
+          "pct_chg": 0.08154
+        }
+      },
+      "index_hs300_pct_chg": 0.041665,
+      "index_sse_pct_chg": 0.037276,
+      "index_csi1000_pct_chg": 0.08154
+    },
+    {
+      "trigger_date": "2026-11-27",
+      "ts_code": "300502.SZ",
+      "name": "新易盛",
+      "industry": "通信设备",
+      "limit_status": "涨停收盘",
+      "first_touch_time": "14:47:57",
+      "first_touch_seconds": 53277,
+      "touch_rank": 2,
+      "touch_rank_label": "第2个",
+      "daily_candidate_count": 2,
+      "turnover_yuan": 26924476160,
+      "turnover_yi": 269.2447616,
+      "daily_turnover_yuan": 26924476181.559998,
+      "turnover_source_delta_yuan": -21.55999755859375,
+      "turnover_check_pass": true,
+      "trigger_close": 226.84,
+      "trigger_pct_chg": 20,
+      "turnover_ratio": 10.39,
+      "last_touch_time": "14:47:57",
+      "open_times": 0,
+      "up_stat": "1/1",
+      "limit_times": 1,
+      "next_trade_date": "2026-11-30",
+      "next_open": 225,
+      "next_pre_close": 226.84,
+      "next_open_premium": -0.008111444189737305,
+      "source_limit_ref": "tushare:limit_list_d#300502.SZ/20261127",
+      "source_trigger_daily_ref": "tushare:daily#300502.SZ/20261127",
+      "source_next_daily_ref": "tushare:daily#300502.SZ/20261130",
+      "market_indices": {
+        "000300.SH": {
+          "name": "沪深300",
+          "close": 4063.064,
+          "pct_chg": 0.041665
+        },
+        "000001.SH": {
+          "name": "上证指数",
+          "close": 3606.4868,
+          "pct_chg": 0.037276
+        },
+        "000852.SH": {
+          "name": "中证1000",
+          "close": 5982.906,
+          "pct_chg": 0.08154
+        }
+      },
+      "index_hs300_pct_chg": 0.041665,
+      "index_sse_pct_chg": 0.037276,
+      "index_csi1000_pct_chg": 0.08154
+    },
+    {
+      "trigger_date": "2026-11-30",
+      "ts_code": "603986.SH",
+      "name": "兆易创新",
+      "industry": "半导体",
+      "limit_status": "涨停收盘",
+      "first_touch_time": "13:01:36",
+      "first_touch_seconds": 46896,
+      "touch_rank": 1,
+      "touch_rank_label": "第1个",
+      "daily_candidate_count": 2,
+      "turnover_yuan": 14374376704,
+      "turnover_yi": 143.74376704,
+      "daily_turnover_yuan": 14374376689,
+      "turnover_source_delta_yuan": 15,
+      "turnover_check_pass": true,
+      "trigger_close": 239.07,
+      "trigger_pct_chg": 10,
+      "turnover_ratio": 9.29,
+      "last_touch_time": "13:52:45",
+      "open_times": 3,
+      "up_stat": "2/2",
+      "limit_times": 2,
+      "next_trade_date": "2026-12-01",
+      "next_open": 241,
+      "next_pre_close": 239.07,
+      "next_open_premium": 0.008072949345379943,
+      "source_limit_ref": "tushare:limit_list_d#603986.SH/20261130",
+      "source_trigger_daily_ref": "tushare:daily#603986.SH/20261130",
+      "source_next_daily_ref": "tushare:daily#603986.SH/20261201",
+      "market_indices": {
+        "000300.SH": {
+          "name": "沪深300",
+          "close": 4114.3166,
+          "pct_chg": 0.012614
+        },
+        "000001.SH": {
+          "name": "上证指数",
+          "close": 3674.4922,
+          "pct_chg": 0.018855999999999998
+        },
+        "000852.SH": {
+          "name": "中证1000",
+          "close": 6265.0091,
+          "pct_chg": 0.047152
+        }
+      },
+      "index_hs300_pct_chg": 0.012614,
+      "index_sse_pct_chg": 0.018855999999999998,
+      "index_csi1000_pct_chg": 0.047152
+    },
+    {
+      "trigger_date": "2026-11-30",
+      "ts_code": "002384.SZ",
+      "name": "东山精密",
+      "industry": "元件",
+      "limit_status": "涨停收盘",
+      "first_touch_time": "14:05:24",
+      "first_touch_seconds": 50724,
+      "touch_rank": 2,
+      "touch_rank_label": "第2个",
+      "daily_candidate_count": 2,
+      "turnover_yuan": 15377768960,
+      "turnover_yi": 153.7776896,
+      "daily_turnover_yuan": 15377769012.98,
+      "turnover_source_delta_yuan": -52.97999954223633,
+      "turnover_check_pass": true,
+      "trigger_close": 87.75,
+      "trigger_pct_chg": 10,
+      "turnover_ratio": 13.12,
+      "last_touch_time": "14:05:24",
+      "open_times": 0,
+      "up_stat": "2/2",
+      "limit_times": 2,
+      "next_trade_date": "2026-12-01",
+      "next_open": 87.67,
+      "next_pre_close": 87.75,
+      "next_open_premium": -0.0009116809116809232,
+      "source_limit_ref": "tushare:limit_list_d#002384.SZ/20261130",
+      "source_trigger_daily_ref": "tushare:daily#002384.SZ/20261130",
+      "source_next_daily_ref": "tushare:daily#002384.SZ/20261201",
+      "market_indices": {
+        "000300.SH": {
+          "name": "沪深300",
+          "close": 4114.3166,
+          "pct_chg": 0.012614
+        },
+        "000001.SH": {
+          "name": "上证指数",
+          "close": 3674.4922,
+          "pct_chg": 0.018855999999999998
+        },
+        "000852.SH": {
+          "name": "中证1000",
+          "close": 6265.0091,
+          "pct_chg": 0.047152
+        }
+      },
+      "index_hs300_pct_chg": 0.012614,
+      "index_sse_pct_chg": 0.018855999999999998,
+      "index_csi1000_pct_chg": 0.047152
+    },
+    {
+      "trigger_date": "2026-12-01",
+      "ts_code": "600410.SH",
+      "name": "华胜天成",
+      "industry": "IT服务Ⅱ",
+      "limit_status": "炸板",
+      "first_touch_time": "09:32:08",
+      "first_touch_seconds": 34328,
+      "touch_rank": 1,
+      "touch_rank_label": "第1个",
+      "daily_candidate_count": 1,
+      "turnover_yuan": 11845618944,
+      "turnover_yi": 118.45618944,
+      "daily_turnover_yuan": 11845619059,
+      "turnover_source_delta_yuan": -115,
+      "turnover_check_pass": true,
+      "trigger_close": 23.8,
+      "trigger_pct_chg": 3.52,
+      "turnover_ratio": 43.92,
+      "last_touch_time": null,
+      "open_times": 1,
+      "up_stat": "2/3",
+      "limit_times": null,
+      "next_trade_date": "2026-12-02",
+      "next_open": 24.87,
+      "next_pre_close": 23.8,
+      "next_open_premium": 0.04495798319327737,
+      "source_limit_ref": "tushare:limit_list_d#600410.SH/20261201",
+      "source_trigger_daily_ref": "tushare:daily#600410.SH/20261201",
+      "source_next_daily_ref": "tushare:daily#600410.SH/20261202",
+      "market_indices": {
+        "000300.SH": {
+          "name": "沪深300",
+          "close": 4082.2679,
+          "pct_chg": -0.00779
+        },
+        "000001.SH": {
+          "name": "上证指数",
+          "close": 3653.2225,
+          "pct_chg": -0.005788
+        },
+        "000852.SH": {
+          "name": "中证1000",
+          "close": 6195.4446,
+          "pct_chg": -0.011104000000000001
+        }
+      },
+      "index_hs300_pct_chg": -0.00779,
+      "index_sse_pct_chg": -0.005788,
+      "index_csi1000_pct_chg": -0.011104000000000001
     }
   ]
 }
