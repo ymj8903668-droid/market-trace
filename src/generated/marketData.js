@@ -2,10 +2,10 @@ export const dataMetadata = {
   "schema": "market-trace-v2",
   "timezone": "Asia/Shanghai",
   "dataStart": "2026-01-01",
-  "triggerEnd": "2026-12-02",
-  "updatedAt": "2026-12-03",
-  "recordCount": 275,
-  "tradeDayCount": 111,
+  "triggerEnd": "2026-12-03",
+  "updatedAt": "2026-12-04",
+  "recordCount": 276,
+  "tradeDayCount": 112,
   "thresholdYuan": 10000000000,
   "premiumDefinition": "次日开盘价 / 次日前收盘价 - 1",
   "rankDefinition": "同日合格样本按首次触板时间升序做密集排名，同秒并列",
@@ -3042,5 +3042,16 @@ export const samples = [
     "r": 1,
     "a": 118.5,
     "p": 0.044958
+  },
+  {
+    "d": "2026-12-03",
+    "c": "002281.SZ",
+    "n": "光迅科技",
+    "s": "炸板",
+    "t": "09:51:42",
+    "x": 35502,
+    "r": 1,
+    "a": 111.7,
+    "p": 0.015764
   }
 ];

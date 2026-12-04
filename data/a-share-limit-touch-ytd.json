@@ -3,10 +3,10 @@
     "schema": "market-trace-v2",
     "timezone": "Asia/Shanghai",
     "dataStart": "2026-01-01",
-    "triggerEnd": "2026-12-02",
-    "updatedAt": "2026-12-03",
-    "recordCount": 275,
-    "tradeDayCount": 111,
+    "triggerEnd": "2026-12-03",
+    "updatedAt": "2026-12-04",
+    "recordCount": 276,
+    "tradeDayCount": 112,
     "thresholdYuan": 10000000000,
     "premiumDefinition": "次日开盘价 / 次日前收盘价 - 1",
     "rankDefinition": "同日合格样本按首次触板时间升序做密集排名，同秒并列",
@@ -14042,6 +14042,57 @@
       "index_hs300_pct_chg": -0.00779,
       "index_sse_pct_chg": -0.005788,
       "index_csi1000_pct_chg": -0.011104000000000001
+    },
+    {
+      "trigger_date": "2026-12-03",
+      "ts_code": "002281.SZ",
+      "name": "光迅科技",
+      "industry": "通信设备",
+      "limit_status": "炸板",
+      "first_touch_time": "09:51:42",
+      "first_touch_seconds": 35502,
+      "touch_rank": 1,
+      "touch_rank_label": "第1个",
+      "daily_candidate_count": 1,
+      "turnover_yuan": 11168395776,
+      "turnover_yi": 111.68395776,
+      "daily_turnover_yuan": 11168395695.699999,
+      "turnover_source_delta_yuan": 80.30000114440918,
+      "turnover_check_pass": true,
+      "trigger_close": 123.7,
+      "trigger_pct_chg": 6.76,
+      "turnover_ratio": 11.43,
+      "last_touch_time": null,
+      "open_times": 1,
+      "up_stat": "4/5",
+      "limit_times": null,
+      "next_trade_date": "2026-12-04",
+      "next_open": 125.65,
+      "next_pre_close": 123.7,
+      "next_open_premium": 0.015763945028294257,
+      "source_limit_ref": "tushare:limit_list_d#002281.SZ/20261203",
+      "source_trigger_daily_ref": "tushare:daily#002281.SZ/20261203",
+      "source_next_daily_ref": "tushare:daily#002281.SZ/20261204",
+      "market_indices": {
+        "000300.SH": {
+          "name": "沪深300",
+          "close": 4059.9323,
+          "pct_chg": -0.003965
+        },
+        "000001.SH": {
+          "name": "上证指数",
+          "close": 3664.0214,
+          "pct_chg": -0.001018
+        },
+        "000852.SH": {
+          "name": "中证1000",
+          "close": 6315.7909,
+          "pct_chg": 0.005429000000000001
+        }
+      },
+      "index_hs300_pct_chg": -0.003965,
+      "index_sse_pct_chg": -0.001018,
+      "index_csi1000_pct_chg": 0.005429000000000001
     }
   ]
 }
