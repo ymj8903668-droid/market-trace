@@ -3,10 +3,10 @@
     "schema": "market-trace-v2",
     "timezone": "Asia/Shanghai",
     "dataStart": "2026-01-01",
-    "triggerEnd": "2026-12-03",
-    "updatedAt": "2026-12-04",
-    "recordCount": 276,
-    "tradeDayCount": 112,
+    "triggerEnd": "2026-12-07",
+    "updatedAt": "2026-12-08",
+    "recordCount": 277,
+    "tradeDayCount": 113,
     "thresholdYuan": 10000000000,
     "premiumDefinition": "次日开盘价 / 次日前收盘价 - 1",
     "rankDefinition": "同日合格样本按首次触板时间升序做密集排名，同秒并列",
@@ -14093,6 +14093,57 @@
       "index_hs300_pct_chg": -0.003965,
       "index_sse_pct_chg": -0.001018,
       "index_csi1000_pct_chg": 0.005429000000000001
+    },
+    {
+      "trigger_date": "2026-12-04",
+      "ts_code": "600410.SH",
+      "name": "华胜天成",
+      "industry": "IT服务Ⅱ",
+      "limit_status": "涨停收盘",
+      "first_touch_time": "09:42:41",
+      "first_touch_seconds": 34961,
+      "touch_rank": 1,
+      "touch_rank_label": "第1个",
+      "daily_candidate_count": 1,
+      "turnover_yuan": 11492990976,
+      "turnover_yi": 114.92990976,
+      "daily_turnover_yuan": 11492991047,
+      "turnover_source_delta_yuan": -71,
+      "turnover_check_pass": true,
+      "trigger_close": 27.5,
+      "trigger_pct_chg": 10,
+      "turnover_ratio": 38.61,
+      "last_touch_time": "11:26:02",
+      "open_times": 4,
+      "up_stat": "4/6",
+      "limit_times": 1,
+      "next_trade_date": "2026-12-07",
+      "next_open": 27.51,
+      "next_pre_close": 27.5,
+      "next_open_premium": 0.0003636363636363438,
+      "source_limit_ref": "tushare:limit_list_d#600410.SH/20261204",
+      "source_trigger_daily_ref": "tushare:daily#600410.SH/20261204",
+      "source_next_daily_ref": "tushare:daily#600410.SH/20261207",
+      "market_indices": {
+        "000300.SH": {
+          "name": "沪深300",
+          "close": 4005.7912,
+          "pct_chg": -0.013335
+        },
+        "000001.SH": {
+          "name": "上证指数",
+          "close": 3618.689,
+          "pct_chg": -0.012372000000000001
+        },
+        "000852.SH": {
+          "name": "中证1000",
+          "close": 6070.0017,
+          "pct_chg": -0.038917
+        }
+      },
+      "index_hs300_pct_chg": -0.013335,
+      "index_sse_pct_chg": -0.012372000000000001,
+      "index_csi1000_pct_chg": -0.038917
     }
   ]
 }

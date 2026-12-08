@@ -2,10 +2,10 @@ export const dataMetadata = {
   "schema": "market-trace-v2",
   "timezone": "Asia/Shanghai",
   "dataStart": "2026-01-01",
-  "triggerEnd": "2026-12-03",
-  "updatedAt": "2026-12-04",
-  "recordCount": 276,
-  "tradeDayCount": 112,
+  "triggerEnd": "2026-12-07",
+  "updatedAt": "2026-12-08",
+  "recordCount": 277,
+  "tradeDayCount": 113,
   "thresholdYuan": 10000000000,
   "premiumDefinition": "次日开盘价 / 次日前收盘价 - 1",
   "rankDefinition": "同日合格样本按首次触板时间升序做密集排名，同秒并列",
@@ -3053,5 +3053,16 @@ export const samples = [
     "r": 1,
     "a": 111.7,
     "p": 0.015764
+  },
+  {
+    "d": "2026-12-04",
+    "c": "600410.SH",
+    "n": "华胜天成",
+    "s": "涨停收盘",
+    "t": "09:42:41",
+    "x": 34961,
+    "r": 1,
+    "a": 114.9,
+    "p": 0.000364
   }
 ];
