@@ -3,10 +3,10 @@
     "schema": "market-trace-v2",
     "timezone": "Asia/Shanghai",
     "dataStart": "2026-01-01",
-    "triggerEnd": "2026-12-09",
-    "updatedAt": "2026-12-10",
-    "recordCount": 277,
-    "tradeDayCount": 113,
+    "triggerEnd": "2026-12-10",
+    "updatedAt": "2026-12-11",
+    "recordCount": 278,
+    "tradeDayCount": 114,
     "thresholdYuan": 10000000000,
     "premiumDefinition": "次日开盘价 / 次日前收盘价 - 1",
     "rankDefinition": "同日合格样本按首次触板时间升序做密集排名，同秒并列",
@@ -14144,6 +14144,57 @@
       "index_hs300_pct_chg": -0.013335,
       "index_sse_pct_chg": -0.012372000000000001,
       "index_csi1000_pct_chg": -0.038917
+    },
+    {
+      "trigger_date": "2026-12-10",
+      "ts_code": "002371.SZ",
+      "name": "北方华创",
+      "industry": "半导体",
+      "limit_status": "炸板",
+      "first_touch_time": "10:48:18",
+      "first_touch_seconds": 38898,
+      "touch_rank": 1,
+      "touch_rank_label": "第1个",
+      "daily_candidate_count": 1,
+      "turnover_yuan": 10098371072,
+      "turnover_yi": 100.98371072,
+      "daily_turnover_yuan": 10098371014.02,
+      "turnover_source_delta_yuan": 57.97999954223633,
+      "turnover_check_pass": true,
+      "trigger_close": 553.49,
+      "trigger_pct_chg": 4.24,
+      "turnover_ratio": 2.48,
+      "last_touch_time": null,
+      "open_times": 1,
+      "up_stat": "0/0",
+      "limit_times": null,
+      "next_trade_date": "2026-12-11",
+      "next_open": 539,
+      "next_pre_close": 553.49,
+      "next_open_premium": -0.026179334766662454,
+      "source_limit_ref": "tushare:limit_list_d#002371.SZ/20261210",
+      "source_trigger_daily_ref": "tushare:daily#002371.SZ/20261210",
+      "source_next_daily_ref": "tushare:daily#002371.SZ/20261211",
+      "market_indices": {
+        "000300.SH": {
+          "name": "沪深300",
+          "close": 4016.9479,
+          "pct_chg": 0.005281
+        },
+        "000001.SH": {
+          "name": "上证指数",
+          "close": 3652.7078,
+          "pct_chg": 0.004852
+        },
+        "000852.SH": {
+          "name": "中证1000",
+          "close": 6188.0958,
+          "pct_chg": 0.011800999999999999
+        }
+      },
+      "index_hs300_pct_chg": 0.005281,
+      "index_sse_pct_chg": 0.004852,
+      "index_csi1000_pct_chg": 0.011800999999999999
     }
   ]
 }

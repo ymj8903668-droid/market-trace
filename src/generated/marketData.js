@@ -2,10 +2,10 @@ export const dataMetadata = {
   "schema": "market-trace-v2",
   "timezone": "Asia/Shanghai",
   "dataStart": "2026-01-01",
-  "triggerEnd": "2026-12-09",
-  "updatedAt": "2026-12-10",
-  "recordCount": 277,
-  "tradeDayCount": 113,
+  "triggerEnd": "2026-12-10",
+  "updatedAt": "2026-12-11",
+  "recordCount": 278,
+  "tradeDayCount": 114,
   "thresholdYuan": 10000000000,
   "premiumDefinition": "次日开盘价 / 次日前收盘价 - 1",
   "rankDefinition": "同日合格样本按首次触板时间升序做密集排名，同秒并列",
@@ -3064,5 +3064,16 @@ export const samples = [
     "r": 1,
     "a": 114.9,
     "p": 0.000364
+  },
+  {
+    "d": "2026-12-10",
+    "c": "002371.SZ",
+    "n": "北方华创",
+    "s": "炸板",
+    "t": "10:48:18",
+    "x": 38898,
+    "r": 1,
+    "a": 101,
+    "p": -0.026179
   }
 ];
