@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { defaultChartFilters, filterSamples } from "./chartFilters.js";
-import { getIndexChange, getIndexDirection } from "./marketContext.js";
+import { formatStockCode, getIndexChange, getIndexDirection } from "./marketContext.js";
 
 const X_MIN = 33900;
 const X_MAX = 54000;
@@ -10,7 +10,7 @@ const rankLabel = (rank) => (rank === 1 ? "第1个" : rank === 2 ? "第2个" : `
 const clock = (seconds) => `${String(Math.floor(seconds / 3600)).padStart(2, "0")}:${String(Math.floor((seconds % 3600) / 60)).padStart(2, "0")}`;
 const describe = (row, selectedIndex) => {
   const indexChange = getIndexChange(row.d, selectedIndex.code);
-  return `${row.d} ${row.n}（${row.c}），${row.s}，${row.t}${rankLabel(row.r)}触板，成交额${row.a.toFixed(1)}亿元，${selectedIndex.name}当日${percent(indexChange)}，次日开盘溢价${percent(row.p)}`;
+  return `${row.d} ${row.n}（${formatStockCode(row.c)}），${row.s}，${row.t}${rankLabel(row.r)}触板，成交额${row.a.toFixed(1)}亿元，${selectedIndex.name}当日${percent(indexChange)}，次日开盘溢价${percent(row.p)}`;
 };
 
 function Marker({ row, x, y, size, selectedIndex, onShow, onHide }) {
@@ -184,7 +184,7 @@ export function ScatterChart({ samples, selectedIndex }) {
 
         {active && (
           <div className="chart-tooltip" role="status">
-            <strong>{active.n} · {active.c}</strong>
+            <strong>{active.n} · {formatStockCode(active.c)}</strong>
             <span>{active.d}｜{active.t}｜{rankLabel(active.r)}触板</span>
             <span>{active.s}｜成交额 {active.a.toFixed(1)} 亿元</span>
             <span>{selectedIndex.name}当日 {percent(getIndexChange(active.d, selectedIndex.code))}</span>

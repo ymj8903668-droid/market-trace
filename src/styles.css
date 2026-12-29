@@ -67,7 +67,7 @@ a { color: inherit; }
   padding-left: 16px;
   border-left: 1px solid rgba(190, 160, 106, 0.4);
 }
-.wordmark-copy strong { font-size: 12px; font-weight: 750; letter-spacing: 0.14em; }
+.wordmark-copy strong { font-size: 14px; font-weight: 750; letter-spacing: 0.12em; }
 .wordmark-copy small { color: #9eabb9; font-size: 12px; }
 .updated { color: #9eabb9; font-size: 12px; letter-spacing: 0.04em; }
 
@@ -487,7 +487,7 @@ a { color: inherit; }
   .wordmark-logo { width: 82px; }
   .wordmark-copy { margin-left: 12px; padding-left: 12px; }
   .wordmark-copy small { display: none; }
-  .wordmark-copy strong { font-size: 10px; }
+  .wordmark-copy strong { font-size: 12px; }
   .updated { font-size: 11px; }
   .hero { padding-block: 62px 68px; }
   .hero h1 { font-size: clamp(32px, 9vw, 40px); }

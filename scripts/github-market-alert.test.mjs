@@ -23,25 +23,25 @@ function fixture(openIssues = []) {
 }
 
 const details = {
-  workflowName: "Refresh market data",
-  summary: "Dependency audit failed",
+  workflowName: "更新市场数据",
+  summary: "依赖安全审计失败",
   runUrl: "https://github.com/ymj8903668-droid/market-trace/actions/runs/123",
   now: "2026-08-16T04:00:00.000Z",
 };
 
-test("failure creates one assigned alert issue when none is open", async () => {
+test("没有未关闭告警时，失败会新建一条指派给所有者的告警", async () => {
   const runtime = fixture();
   await manageMarketAlert({ ...runtime, state: "failure", ...details });
 
   assert.equal(runtime.calls.create.length, 1);
   assert.deepEqual(runtime.calls.create[0].assignees, ["ymj8903668-droid"]);
   assert.match(runtime.calls.create[0].body, /@ymj8903668-droid/);
-  assert.match(runtime.calls.create[0].body, /Dependency audit failed/);
+  assert.match(runtime.calls.create[0].body, /依赖安全审计失败/);
   assert.equal(runtime.calls.createComment.length, 0);
 });
 
-test("repeated failure comments on the existing alert instead of creating duplicates", async () => {
-  const runtime = fixture([{ number: 7, title: "🚨 Market Trace 数据更新异常" }]);
+test("重复失败时在已有告警下追加评论", async () => {
+  const runtime = fixture([{ number: 7, title: "🚨 市场追踪 数据更新异常" }]);
   await manageMarketAlert({ ...runtime, state: "failure", ...details });
 
   assert.equal(runtime.calls.create.length, 0);
@@ -49,8 +49,8 @@ test("repeated failure comments on the existing alert instead of creating duplic
   assert.equal(runtime.calls.createComment[0].issue_number, 7);
 });
 
-test("recovery closes the existing alert with a recovery comment", async () => {
-  const runtime = fixture([{ number: 7, title: "🚨 Market Trace 数据更新异常" }]);
+test("恢复后追加恢复评论并关闭已有告警", async () => {
+  const runtime = fixture([{ number: 7, title: "🚨 市场追踪 数据更新异常" }]);
   await manageMarketAlert({ ...runtime, state: "recovered", ...details });
 
   assert.equal(runtime.calls.createComment.length, 1);
@@ -64,7 +64,7 @@ test("recovery closes the existing alert with a recovery comment", async () => {
   });
 });
 
-test("recovery is a no-op when there is no open alert", async () => {
+test("没有未关闭告警时，恢复不做任何操作", async () => {
   const runtime = fixture();
   await manageMarketAlert({ ...runtime, state: "recovered", ...details });
 
@@ -73,16 +73,29 @@ test("recovery is a no-op when there is no open alert", async () => {
   assert.equal(runtime.calls.update.length, 0);
 });
 
-test("different alert titles keep workflow failures and stale-data incidents independent", async () => {
-  const runtime = fixture([{ number: 7, title: "🚨 Market Trace 自动更新失败" }]);
+test("更新失败与数据断更使用不同标题，互不影响", async () => {
+  const runtime = fixture([{ number: 7, title: "🚨 市场追踪 自动更新失败" }]);
   await manageMarketAlert({
     ...runtime,
     state: "failure",
-    alertTitle: "🚨 Market Trace 数据断更",
+    alertTitle: "🚨 市场追踪 数据断更",
     ...details,
   });
 
   assert.equal(runtime.calls.createComment.length, 0);
   assert.equal(runtime.calls.create.length, 1);
-  assert.equal(runtime.calls.create[0].title, "🚨 Market Trace 数据断更");
+  assert.equal(runtime.calls.create[0].title, "🚨 市场追踪 数据断更");
+});
+
+test("仍能识别并关闭旧标题的告警", async () => {
+  const runtime = fixture([{ number: 44, title: "🚨 Market Trace 数据断更" }]);
+  await manageMarketAlert({
+    ...runtime,
+    state: "recovered",
+    alertTitle: "🚨 市场追踪 数据断更",
+    ...details,
+  });
+
+  assert.equal(runtime.calls.update.length, 1);
+  assert.equal(runtime.calls.update[0].issue_number, 44);
 });

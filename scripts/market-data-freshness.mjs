@@ -15,25 +15,25 @@ function isValidCompactDate(value) {
 }
 
 function dateNumber(value, label) {
-  if (!isValidIsoDate(value)) throw new Error(`Invalid ${label}: ${value || "missing"}`);
+  if (!isValidIsoDate(value)) throw new Error(`${label}无效：${value || "缺失"}`);
   const timestamp = Date.parse(`${value}T00:00:00Z`);
   return timestamp;
 }
 
 export function latestOpenDate(openDates, asOfDate) {
-  if (!isValidCompactDate(asOfDate)) throw new Error(`Invalid asOfDate: ${asOfDate || "missing"}`);
+  if (!isValidCompactDate(asOfDate)) throw new Error(`检查日期无效：${asOfDate || "缺失"}`);
   const completedDates = openDates
     .map(String)
     .filter((value) => isValidCompactDate(value) && value <= asOfDate)
     .sort();
   const latest = completedDates.at(-1);
-  if (!latest) throw new Error(`No completed open date on or before ${asOfDate}`);
+  if (!latest) throw new Error(`${asOfDate} 及之前没有已完成的交易日`);
   return latest;
 }
 
 export function evaluateMarketDataFreshness({ actualUpdatedAt, expectedUpdatedAt }) {
-  const actual = dateNumber(actualUpdatedAt, "actualUpdatedAt");
-  const expected = dateNumber(expectedUpdatedAt, "expectedUpdatedAt");
+  const actual = dateNumber(actualUpdatedAt, "当前数据日期");
+  const expected = dateNumber(expectedUpdatedAt, "应有数据日期");
   return {
     fresh: actual >= expected,
     actualUpdatedAt,

@@ -8,7 +8,7 @@ export const timeWindowDefinitions = Object.freeze([
 
 function parseIsoDate(value) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
-  if (!match) throw new Error(`Invalid ISO date: ${value}`);
+  if (!match) throw new Error(`无效日期：${value}`);
   return new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
 }
 
@@ -24,7 +24,7 @@ function subtractCalendarDays(value, days) {
 
 export function getTimeWindow(key, endDate) {
   const definition = timeWindowDefinitions.find((candidate) => candidate.key === key);
-  if (!definition) throw new Error(`Unknown time window: ${key}`);
+  if (!definition) throw new Error(`未知的观察窗口：${key}`);
 
   const startDate = definition.calendarDays == null
     ? `${endDate.slice(0, 4)}-01-01`

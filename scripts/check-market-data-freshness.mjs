@@ -24,7 +24,7 @@ function shanghaiTodayCompact(now = new Date()) {
 }
 
 function compactDaysBefore(value, days) {
-  if (!/^\d{8}$/.test(value || "")) throw new Error(`Invalid compact date: ${value}`);
+  if (!/^\d{8}$/.test(value || "")) throw new Error(`无效日期：${value}`);
   const date = new Date(Date.UTC(
     Number(value.slice(0, 4)),
     Number(value.slice(4, 6)) - 1,
@@ -56,14 +56,16 @@ const result = evaluateMarketDataFreshness({
   expectedUpdatedAt,
 });
 
-console.log(JSON.stringify({
-  event: "market_data_freshness_check",
-  checkedAt: new Date().toISOString(),
-  ...result,
-}, null, 2));
+console.log([
+  `数据新鲜度检查：${result.fresh ? "正常" : "已断更"}`,
+  `检查时间：${new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false })}（北京时间）`,
+  `当前数据日期：${result.actualUpdatedAt}`,
+  `应有数据日期：${result.expectedUpdatedAt}`,
+  `落后天数：${result.lagDays}`,
+].join("\n"));
 
 if (!result.fresh) {
   throw new Error(
-    `Market data is stale: committed ${result.actualUpdatedAt}, expected ${result.expectedUpdatedAt}`,
+    `市场数据已断更：当前为 ${result.actualUpdatedAt}，应为 ${result.expectedUpdatedAt}`,
   );
 }

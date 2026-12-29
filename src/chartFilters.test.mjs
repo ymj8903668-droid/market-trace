@@ -7,13 +7,13 @@ import { getIndexChange, getIndexDirection } from "./marketContext.js";
 
 const INDEX_CODE = "000300.SH";
 
-test("default chart filters keep every sample visible", () => {
+test("默认图表筛选显示全部样本", () => {
   const visible = filterSamples(samples, defaultChartFilters, INDEX_CODE);
 
   assert.equal(visible.length, samples.length);
 });
 
-test("turning off broken samples keeps only limit-up closes", () => {
+test("关闭炸板后只保留涨停收盘样本", () => {
   const visible = filterSamples(
     samples,
     { ...defaultChartFilters, broken: false },
@@ -24,7 +24,7 @@ test("turning off broken samples keeps only limit-up closes", () => {
   assert.ok(visible.every((row) => row.s === "涨停收盘"));
 });
 
-test("rank and index-direction filters combine with AND semantics", () => {
+test("触板顺序与指数涨跌筛选同时满足才显示", () => {
   const visible = filterSamples(
     samples,
     {
@@ -43,7 +43,7 @@ test("rank and index-direction filters combine with AND semantics", () => {
   )));
 });
 
-test("turning off every category returns an empty visible set", () => {
+test("关闭全部类别后不显示任何样本", () => {
   const visible = filterSamples(
     samples,
     Object.fromEntries(Object.keys(defaultChartFilters).map((key) => [key, false])),
