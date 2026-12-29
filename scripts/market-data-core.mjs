@@ -1,6 +1,6 @@
 function parseCompactDate(value) {
   const match = /^(\d{4})(\d{2})(\d{2})$/.exec(value || "");
-  if (!match) throw new Error(`Invalid compact date: ${value}`);
+  if (!match) throw new Error(`无效日期：${value}`);
   return new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
 }
 
@@ -9,12 +9,12 @@ function compactDate(date) {
 }
 
 export function isoDate(value) {
-  if (!/^\d{8}$/.test(value || "")) throw new Error(`Invalid compact date: ${value}`);
+  if (!/^\d{8}$/.test(value || "")) throw new Error(`无效日期：${value}`);
   return `${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}`;
 }
 
 export function buildMonthChunks(startDate, endDate) {
-  if (startDate > endDate) throw new Error("startDate must not be after endDate");
+  if (startDate > endDate) throw new Error("开始日期不能晚于结束日期");
   const chunks = [];
   let cursor = parseCompactDate(startDate);
   const finalDate = parseCompactDate(endDate);
@@ -35,7 +35,7 @@ export function resolveSnapshotDates(openDates, asOfDate) {
     .filter((date) => date <= asOfDate)
     .sort();
   if (completedDates.length < 2) {
-    throw new Error("At least two completed trading sessions are required");
+    throw new Error("至少需要两个已完成的交易日");
   }
   return {
     dataAsOf: completedDates.at(-1),

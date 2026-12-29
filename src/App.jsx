@@ -54,10 +54,10 @@ export function App() {
     <div className="site-shell">
       <header className="masthead">
         <div className="page nav-row" aria-label="网站信息">
-          <a className="wordmark" href="#top" aria-label="玄玑 Market Trace，返回顶部">
+          <a className="wordmark" href="#top" aria-label="玄玑市场追踪，返回顶部">
             <img className="wordmark-logo" src={xuanjiWordmark} alt="玄玑" />
             <span className="wordmark-copy">
-              <strong>MARKET TRACE</strong>
+              <strong>市场追踪</strong>
               <small>市场样本观察</small>
             </span>
           </a>
@@ -172,7 +172,7 @@ export function App() {
               <h2 id="method-title">数据如何筛选与排序</h2>
             </div>
             <div className="method-copy">
-              <p><strong>样本筛选：</strong>A 股；Tushare 涨停/炸板明细中的 U（涨停收盘）与 Z（炸板）；当日最终成交额不低于 100 亿元；接口范围内不含 ST 股票。</p>
+              <p><strong>样本筛选：</strong>A 股；涨停/炸板明细中的涨停收盘与炸板记录；当日最终成交额不低于 100 亿元；接口范围内不含风险警示（ST）股票。</p>
               <p><strong>触板顺序：</strong>只在“同日满足百亿成交额且曾触板”的样本内，按首次触板时间升序进行密集排名；同秒并列。</p>
               <p><strong>次日溢价：</strong>次一交易日开盘价 ÷ 次日前收盘价 − 1。当前窗口为 {windowLabel}，完整历史从 {dataMetadata.dataStart} 开始，次日行情补至 {dataMetadata.updatedAt}。</p>
               <p><strong>指数环境：</strong>取触板当日沪深300、上证指数和中证1000的收盘涨跌幅；网页默认显示沪深300，可切换基准。指数上涨/下跌样本按股票只次统计，不按交易日等权。</p>
@@ -202,7 +202,7 @@ export function App() {
         <p>本页面仅用于历史样本研究与数据展示，不构成任何投资建议。</p>
         <div className="footer-brand">
           <img src={xuanjiMark} alt="" />
-          <span>玄玑 · MARKET TRACE · {dataMetadata.updatedAt.slice(0, 4)}</span>
+          <span>玄玑 · 市场追踪 · {dataMetadata.updatedAt.slice(0, 4)}年</span>
         </div>
       </footer>
     </div>

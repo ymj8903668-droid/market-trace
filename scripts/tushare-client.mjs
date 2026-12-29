@@ -5,7 +5,7 @@ function delay(milliseconds) {
 }
 
 export function createTushareClient({ token, apiUrl = DEFAULT_API_URL, fetchImpl = fetch }) {
-  if (!token) throw new Error("TUSHARE_TOKEN is not configured");
+  if (!token) throw new Error("未配置数据接口令牌 TUSHARE_TOKEN");
 
   return async function query(apiName, params, fields) {
     let lastError;
@@ -20,12 +20,12 @@ export function createTushareClient({ token, apiUrl = DEFAULT_API_URL, fetchImpl
           signal: controller.signal,
         });
         if (!response.ok) {
-          const error = new Error(`${apiName} returned HTTP ${response.status}`);
+          const error = new Error(`接口 ${apiName} 返回错误状态码 ${response.status}`);
           error.retryable = response.status >= 500;
           throw error;
         }
         const payload = await response.json();
-        if (payload.code !== 0) throw new Error(`${apiName}: ${payload.msg || `code ${payload.code}`}`);
+        if (payload.code !== 0) throw new Error(`接口 ${apiName} 调用失败：${payload.msg || `错误码 ${payload.code}`}`);
         const fieldNames = payload.data?.fields || [];
         return (payload.data?.items || []).map((values) => Object.fromEntries(
           fieldNames.map((field, index) => [field, values[index]]),

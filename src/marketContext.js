@@ -1,5 +1,13 @@
 import { indexByDate } from "./indexData.js";
 
+const EXCHANGE_LABELS = { SH: "沪市", SZ: "深市", BJ: "京市" };
+
+export function formatStockCode(code) {
+  const [digits, exchange] = String(code).split(".");
+  const label = EXCHANGE_LABELS[exchange];
+  return label ? `${digits} ${label}` : code;
+}
+
 export function getIndexChange(date, code) {
   return indexByDate[date]?.[code] ?? null;
 }

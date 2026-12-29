@@ -42,7 +42,7 @@ function shanghaiTodayCompact(now = new Date()) {
 }
 
 function assertCompactDate(value, label) {
-  if (!/^\d{8}$/.test(value || "")) throw new Error(`${label} must use YYYYMMDD`);
+  if (!/^\d{8}$/.test(value || "")) throw new Error(`${label} 必须使用 8 位年月日格式，例如 20260101`);
   return value;
 }
 
@@ -53,7 +53,7 @@ function indexContextFromRows(rows) {
     const pctChange = Number(row.pct_chg);
     const close = Number(row.close);
     if (!definition || !Number.isFinite(pctChange) || !Number.isFinite(close)) {
-      throw new Error(`Invalid index row ${row.ts_code}/${row.trade_date}`);
+      throw new Error(`指数数据无效：${row.ts_code}/${row.trade_date}`);
     }
     const date = isoDate(row.trade_date);
     context[date] ||= {};
@@ -67,7 +67,7 @@ function attachIndexContext(records, context) {
     const marketIndices = context[record.trigger_date] || {};
     for (const definition of INDEX_DEFINITIONS) {
       if (!marketIndices[definition.code]) {
-        throw new Error(`Missing ${definition.code} index data on ${record.trigger_date}`);
+        throw new Error(`${record.trigger_date} 缺少${definition.name}（${definition.code}）的指数数据`);
       }
     }
     return {
@@ -126,7 +126,7 @@ const candidates = limitRows
   ))
   .map((row) => {
     const firstTouchTime = normalizeTouchTime(row.first_time);
-    if (!firstTouchTime) throw new Error(`Missing first touch time for ${row.ts_code}/${row.trade_date}`);
+    if (!firstTouchTime) throw new Error(`缺少首次触板时间：${row.ts_code}/${row.trade_date}`);
     return {
       ...row,
       trigger_date: isoDate(String(row.trade_date)),
@@ -232,7 +232,7 @@ if (incompleteRows.length) {
     touch_rank: row.touch_rank,
   }));
   throw new Error(
-    `Refusing to publish ${incompleteRows.length} incomplete or unverified rows: ${JSON.stringify(detail)}`,
+    `拒绝发布 ${incompleteRows.length} 条不完整或未通过校验的记录：${JSON.stringify(detail)}`,
   );
 }
 
@@ -268,10 +268,11 @@ await Promise.all([
   })),
 ]);
 
-console.log(JSON.stringify({
-  dataStart: metadata.dataStart,
-  triggerEnd: metadata.triggerEnd,
-  updatedAt: metadata.updatedAt,
-  records: metadata.recordCount,
-  tradeDays: metadata.tradeDayCount,
-}, null, 2));
+console.log([
+  "市场数据更新完成",
+  `数据起点：${metadata.dataStart}`,
+  `统计终点：${metadata.triggerEnd}`,
+  `数据更新日：${metadata.updatedAt}`,
+  `样本数：${metadata.recordCount}`,
+  `交易日数：${metadata.tradeDayCount}`,
+].join("\n"));

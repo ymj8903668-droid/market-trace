@@ -18,7 +18,7 @@ const rows = [
   { d: "2026-07-13", s: "炸板", r: 4, a: 200, p: -0.02 },
 ];
 
-test("time-window options default to the latest 30 calendar days", () => {
+test("观察窗口默认显示最近 30 个自然日", () => {
   assert.equal(DEFAULT_TIME_WINDOW, "1m");
   assert.deepEqual(timeWindowDefinitions.map(({ key, label }) => ({ key, label })), [
     { key: "1m", label: "近1个月" },
@@ -33,13 +33,13 @@ test("time-window options default to the latest 30 calendar days", () => {
   });
 });
 
-test("two-month and year-to-date windows use inclusive calendar boundaries", () => {
+test("近2个月和今年以来窗口包含首尾日期", () => {
   assert.equal(getTimeWindow("2m", "2026-07-13").startDate, "2026-05-15");
   assert.equal(getTimeWindow("ytd", "2026-07-13").startDate, "2026-01-01");
-  assert.throws(() => getTimeWindow("unknown", "2026-07-13"), /Unknown time window/);
+  assert.throws(() => getTimeWindow("unknown", "2026-07-13"), /未知的观察窗口/);
 });
 
-test("filterSamplesByWindow includes both start and end dates", () => {
+test("按窗口筛选样本时包含开始和结束日期", () => {
   assert.deepEqual(
     filterSamplesByWindow(rows, getTimeWindow("1m", "2026-07-13")).map((row) => row.d),
     ["2026-06-14", "2026-07-13"],
@@ -50,7 +50,7 @@ test("filterSamplesByWindow includes both start and end dates", () => {
   );
 });
 
-test("summarizeSamples recomputes every metric for the selected window", () => {
+test("按所选窗口重新计算全部统计指标", () => {
   const summary = summarizeSamples(filterSamplesByWindow(rows, getTimeWindow("1m", "2026-07-13")));
 
   assert.equal(summary.records, 2);
@@ -69,7 +69,7 @@ test("summarizeSamples recomputes every metric for the selected window", () => {
   ]);
 });
 
-test("summarizeSamples returns null averages instead of NaN for an empty window", () => {
+test("窗口没有样本时均值返回空值", () => {
   const summary = summarizeSamples([]);
 
   assert.equal(summary.records, 0);

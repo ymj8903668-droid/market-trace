@@ -9,7 +9,7 @@ import {
   toSiteSample,
 } from "./market-data-core.mjs";
 
-test("resolveSnapshotDates keeps only trigger days with a known next-session open", () => {
+test("只保留已有次日开盘行情的触板日", () => {
   const openDates = ["20260709", "20260710", "20260713", "20260714"];
 
   assert.deepEqual(resolveSnapshotDates(openDates, "20260714"), {
@@ -22,11 +22,11 @@ test("resolveSnapshotDates keeps only trigger days with a known next-session ope
   });
 });
 
-test("resolveSnapshotDates rejects a calendar without two completed sessions", () => {
-  assert.throws(() => resolveSnapshotDates(["20260714"], "20260714"), /two completed trading sessions/);
+test("已完成交易日不足两个时报错", () => {
+  assert.throws(() => resolveSnapshotDates(["20260714"], "20260714"), /至少需要两个已完成的交易日/);
 });
 
-test("buildMonthChunks splits long backfills without overlapping dates", () => {
+test("长时间回补按月拆分且日期不重叠", () => {
   assert.deepEqual(buildMonthChunks("20260115", "20260302"), [
     { startDate: "20260115", endDate: "20260131" },
     { startDate: "20260201", endDate: "20260228" },
@@ -34,7 +34,7 @@ test("buildMonthChunks splits long backfills without overlapping dates", () => {
   ]);
 });
 
-test("denseRankByTouchTime gives same-second touches the same rank", () => {
+test("同秒触板的样本排名相同", () => {
   const ranked = denseRankByTouchTime([
     { ts_code: "B", first_touch_seconds: 34200 },
     { ts_code: "A", first_touch_seconds: 34200 },
@@ -49,7 +49,7 @@ test("denseRankByTouchTime gives same-second touches the same rank", () => {
   assert.ok(ranked.every((row) => row.daily_candidate_count === 3));
 });
 
-test("toSiteSample emits the compact, chart-ready contract", () => {
+test("生成网页图表使用的紧凑样本", () => {
   assert.deepEqual(toSiteSample({
     trigger_date: "2026-07-13",
     ts_code: "000001.SZ",
@@ -73,7 +73,7 @@ test("toSiteSample emits the compact, chart-ready contract", () => {
   });
 });
 
-test("buildIndexByDate keeps every selected benchmark on each trigger date", () => {
+test("每个触板日都保留全部所选指数", () => {
   const definitions = [
     { code: "000300.SH", field: "index_hs300_pct_chg" },
     { code: "000001.SH", field: "index_sse_pct_chg" },

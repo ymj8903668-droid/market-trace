@@ -1,4 +1,4 @@
-name: Refresh market data
+name: 更新市场数据
 
 on:
   schedule:
@@ -16,38 +16,39 @@ concurrency:
 
 jobs:
   refresh:
+    name: 更新数据
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
       changed: ${{ steps.changes.outputs.changed }}
     steps:
-      - name: Checkout
+      - name: 检出代码
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
 
-      - name: Set up Node
+      - name: 配置 Node 环境
         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
         with:
           node-version: lts/*
           cache: npm
 
-      - name: Install dependencies
+      - name: 安装依赖
         run: npm ci
 
-      - name: Refresh audited market data
+      - name: 更新并校验市场数据
         run: npm run data:update
         env:
           TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
 
-      - name: Run tests
+      - name: 运行测试
         run: npm test
 
-      - name: Audit dependencies
+      - name: 依赖安全审计
         run: npm audit --audit-level=high
 
-      - name: Build site
+      - name: 构建网站
         run: npm run build
 
-      - name: Detect data changes
+      - name: 检测数据变化
         id: changes
         shell: bash
         run: |
@@ -57,27 +58,28 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Configure GitHub Pages
+      - name: 配置网站托管
         if: steps.changes.outputs.changed == 'true'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
-      - name: Upload Pages artifact
+      - name: 上传网站构建产物
         if: steps.changes.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: ./dist
 
-      - name: Commit refreshed data
+      - name: 提交更新后的数据
         if: steps.changes.outputs.changed == 'true'
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/a-share-limit-touch-ytd.json src/generated
-          git commit -m "chore(data): refresh daily market samples"
+          git commit -m "数据：更新每日市场样本"
           git push origin HEAD:main
 
   deploy:
+    name: 部署
     if: needs.refresh.outputs.changed == 'true'
     needs: refresh
     runs-on: ubuntu-latest
@@ -85,11 +87,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
+      - name: 部署网站
         id: deployment
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5
 
   notify:
+    name: 告警通知
     if: always()
     needs: [refresh, deploy]
     runs-on: ubuntu-latest
@@ -98,18 +101,25 @@ jobs:
       contents: read
       issues: write
     steps:
-      - name: Checkout alert handler
+      - name: 检出告警处理脚本
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
 
-      - name: Update workflow alert
+      - name: 更新工作流告警
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           ALERT_STATE: ${{ needs.refresh.result == 'success' && (needs.deploy.result == 'success' || needs.deploy.result == 'skipped') && 'recovered' || 'failure' }}
-          ALERT_TITLE: "🚨 Market Trace 自动更新失败"
-          ALERT_SUMMARY: "refresh=${{ needs.refresh.result }}, deploy=${{ needs.deploy.result }}"
+          ALERT_TITLE: "🚨 市场追踪 自动更新失败"
+          REFRESH_RESULT: ${{ needs.refresh.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
         with:
           script: |
             const manageMarketAlert = require('./scripts/github-market-alert.cjs');
+            const statusLabel = (value) => ({
+                success: "成功",
+                failure: "失败",
+                cancelled: "已取消",
+                skipped: "已跳过",
+              }[value] || value);
             await manageMarketAlert({
               github,
               context,
@@ -117,6 +127,6 @@ jobs:
               state: process.env.ALERT_STATE,
               alertTitle: process.env.ALERT_TITLE,
               workflowName: context.workflow,
-              summary: process.env.ALERT_SUMMARY,
+              summary: `数据更新：${statusLabel(process.env.REFRESH_RESULT)}，网站部署：${statusLabel(process.env.DEPLOY_RESULT)}`,
               runUrl: `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
             });
